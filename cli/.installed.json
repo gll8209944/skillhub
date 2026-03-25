@@ -1,0 +1,25 @@
+{
+  "code-reviewer": {
+    "name": "code-reviewer",
+    "version": "1.4.0",
+    "agent_type": "cursor",
+    "installed_at": "2026-03-23T12:49:45.837985+00:00",
+    "dependencies": []
+  },
+  "incose-se-traceability": {
+    "name": "incose-se-traceability",
+    "version": "1.4.0",
+    "agent_type": "cursor",
+    "installed_at": "2026-03-23T12:54:39.839775+00:00",
+    "dependencies": []
+  },
+  "se-workflow-master": {
+    "name": "se-workflow-master",
+    "version": "1.4.0",
+    "agent_type": "cursor",
+    "installed_at": "2026-03-23T12:54:39.858668+00:00",
+    "dependencies": [
+      "incose-se-traceability"
+    ]
+  }
+}

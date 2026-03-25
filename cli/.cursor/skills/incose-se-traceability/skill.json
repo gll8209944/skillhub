@@ -1,0 +1,22 @@
+{
+  "name": "incose-se-traceability",
+  "version": "1.4.0",
+  "display_name": "INCOSE全溯源SE助手",
+  "category": "流程与编排",
+  "description": "INCOSE v5适配版全溯源系统工程助手，维护OR→DR→DS→MOD完整追溯链，基于Master RTM的JSON持久化实现全链路自动关联。",
+  "author": "guolinlin",
+  "license": "MIT",
+  "keywords": [
+    "se-traceability",
+    "incose",
+    "rtm",
+    "requirements",
+    "v-model",
+    "iso-15288"
+  ],
+  "platforms": [
+    "cursor",
+    "claude-code"
+  ],
+  "entry_point": "SKILL.md"
+}

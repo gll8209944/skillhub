@@ -1,0 +1,29 @@
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node (web/)
+web/node_modules/
+web/dist/
+web/.turbo/
+
+# IDE
+.idea/
+.vscode/
+
+# 本地批量发布的技能包目录（可选纳入版本库时再移除本行）
+skillhub-packages/

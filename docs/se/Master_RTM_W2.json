@@ -1,0 +1,486 @@
+{
+  "project": "SkillHub",
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-22T11:00:00Z",
+  "prdRef": "docs/PRD_SkillHub_v1.0.md",
+
+  "or_items": [
+    {
+      "id": "OR-1.1",
+      "title": "Skill 资产统一注册与发布",
+      "description": "作为开发团队，我们需要一个统一的 Skill 注册中心，支持版本化发布和存储，消除碎片化管理",
+      "epic": "Skill Registry",
+      "acceptance": "开发者可通过 CLI 发布 Skill 到中央注册中心，包含元数据和版本管理",
+      "priority": "P0",
+      "derived_dr_ids": ["US-101", "US-102", "US-103"]
+    },
+    {
+      "id": "OR-2.1",
+      "title": "便捷的 Skill 发现与安装",
+      "description": "作为 Skill 消费者，我需要通过搜索、浏览和一键安装快速获取团队推荐的 Skill",
+      "epic": "Discovery & Install",
+      "acceptance": "用户可通过 CLI 搜索、Web 浏览，一条命令安装 Skill 到本地项目",
+      "priority": "P0",
+      "derived_dr_ids": ["US-201", "US-202", "US-203", "US-301", "US-304", "US-305", "US-306", "US-307"]
+    },
+    {
+      "id": "OR-3.1",
+      "title": "跨 Agent 兼容分发",
+      "description": "作为使用多种 AI Agent 的团队，我们需要一个 Skill 同时兼容 Cursor 和 Claude Code 格式",
+      "epic": "Cross-Agent Compat",
+      "acceptance": "同一个 Skill 可安装到 Cursor 和 Claude Code，自动适配格式，marketplace.json 兼容",
+      "priority": "P0",
+      "derived_dr_ids": ["US-301", "US-302", "US-303", "US-501", "US-502"]
+    },
+    {
+      "id": "OR-4.1",
+      "title": "Skill 依赖关系管理",
+      "description": "作为编排型 Skill 的使用者，我需要安装一个大 Skill 时自动拉取所有关联的子 Skill",
+      "epic": "Dependency Management",
+      "acceptance": "开发者可声明依赖，消费者安装时自动级联安装所有依赖并检测冲突",
+      "priority": "P0",
+      "derived_dr_ids": ["US-351", "US-352", "US-353", "US-354", "US-355"]
+    },
+    {
+      "id": "OR-5.1",
+      "title": "企业级认证与权限管理",
+      "description": "作为企业管理员，我需要 SSO 登录和基于角色的权限控制，保证平台安全合规",
+      "epic": "Auth & RBAC",
+      "acceptance": "CLI 和 Web 通过 Keycloak OIDC 认证，四级 RBAC 权限控制",
+      "priority": "P1",
+      "derived_dr_ids": ["US-601", "US-602", "US-603"]
+    },
+    {
+      "id": "OR-6.1",
+      "title": "使用数据反馈与统计",
+      "description": "作为 Skill 开发者和管理员，我需要了解 Skill 的下载量和使用趋势",
+      "epic": "Analytics",
+      "acceptance": "每次下载记录事件，CLI 和 Web 可查看下载统计和趋势图",
+      "priority": "P1",
+      "derived_dr_ids": ["US-701", "US-702"]
+    }
+  ],
+
+  "dr_items": [
+    { "id": "US-101", "title": "发布 Skill 到注册中心", "or_id": "OR-1.1", "priority": "P0", "phase": 1 },
+    { "id": "US-102", "title": "发布新版本", "or_id": "OR-1.1", "priority": "P0", "phase": 1 },
+    { "id": "US-103", "title": "Skill 包格式规范", "or_id": "OR-1.1", "priority": "P0", "phase": 1 },
+    { "id": "US-201", "title": "全文搜索 Skill", "or_id": "OR-2.1", "priority": "P0", "phase": 1 },
+    { "id": "US-202", "title": "浏览 Skill 市场", "or_id": "OR-2.1", "priority": "P0", "phase": 1 },
+    { "id": "US-203", "title": "查看 Skill 详情", "or_id": "OR-2.1", "priority": "P0", "phase": 1 },
+    { "id": "US-301", "title": "安装 Skill 到 Cursor", "or_id": "OR-2.1", "priority": "P0", "phase": 1 },
+    { "id": "US-302", "title": "安装 Skill 到 Claude Code", "or_id": "OR-3.1", "priority": "P0", "phase": 1 },
+    { "id": "US-303", "title": "项目级 Agent 格式自动检测", "or_id": "OR-3.1", "priority": "P0", "phase": 1 },
+    { "id": "US-304", "title": "更新已安装的 Skill", "or_id": "OR-2.1", "priority": "P1", "phase": 1 },
+    { "id": "US-305", "title": "列出已安装的 Skill", "or_id": "OR-2.1", "priority": "P1", "phase": 1 },
+    { "id": "US-306", "title": "卸载 Skill", "or_id": "OR-2.1", "priority": "P1", "phase": 1 },
+    { "id": "US-351", "title": "声明 Skill 依赖", "or_id": "OR-4.1", "priority": "P0", "phase": 1 },
+    { "id": "US-352", "title": "级联安装依赖", "or_id": "OR-4.1", "priority": "P0", "phase": 1 },
+    { "id": "US-353", "title": "查看依赖关系树", "or_id": "OR-4.1", "priority": "P1", "phase": 1 },
+    { "id": "US-354", "title": "依赖感知的卸载", "or_id": "OR-4.1", "priority": "P1", "phase": 1 },
+    { "id": "US-355", "title": "依赖冲突检测", "or_id": "OR-4.1", "priority": "P1", "phase": 1 },
+    { "id": "US-501", "title": "生成 marketplace.json", "or_id": "OR-3.1", "priority": "P0", "phase": 1 },
+    { "id": "US-502", "title": "Claude Code 原生安装", "or_id": "OR-3.1", "priority": "P1", "phase": 1 },
+    { "id": "US-601", "title": "CLI 登录", "or_id": "OR-5.1", "priority": "P0", "phase": 1 },
+    { "id": "US-602", "title": "Web 登录", "or_id": "OR-5.1", "priority": "P0", "phase": 1 },
+    { "id": "US-603", "title": "基本 RBAC 权限", "or_id": "OR-5.1", "priority": "P0", "phase": 1 },
+    { "id": "US-701", "title": "记录下载事件", "or_id": "OR-6.1", "priority": "P1", "phase": 1 },
+    { "id": "US-702", "title": "查看 Skill 下载统计", "or_id": "OR-6.1", "priority": "P1", "phase": 1 },
+    { "id": "US-307", "title": "检查过期 Skill (outdated)", "or_id": "OR-2.1", "priority": "P1", "phase": 1 }
+  ],
+
+  "ss_items": [
+    { "id": "SS-API", "name": "后端 API 服务", "tech": "FastAPI + SQLAlchemy 2.0", "description": "核心业务逻辑：Skill CRUD、搜索、版本管理、统计记录、marketplace.json 生成" },
+    { "id": "SS-CLI", "name": "CLI 工具", "tech": "Click + Rich (Python)", "description": "命令行交互：install/publish/search/list/info/login/deps/check，Agent 自动检测，双格式安装器" },
+    { "id": "SS-WEB", "name": "Web 前端", "tech": "React 19 + Ant Design 5 + Vite 6", "description": "Marketplace 首页、Skill 详情页、依赖关系图、统计面板、Keycloak OIDC 登录" },
+    { "id": "SS-PKG", "name": "包格式与兼容层", "tech": "Python tarfile + hashlib", "description": "skill.json 规范、tar.gz 打包/解包、Cursor/Claude Code 双格式转换、SHA256 校验" },
+    { "id": "SS-DEP", "name": "依赖解析引擎", "tech": "Python DAG + semver", "description": "DAG 拓扑排序、semver 版本匹配、循环依赖检测、冲突检测、依赖树/反向依赖查询" },
+    { "id": "SS-AUTH", "name": "认证与授权", "tech": "Keycloak 24.0 + PyJWT + cryptography", "description": "OIDC JWT 验证、Device Auth Grant (CLI)、PKCE (Web)、四级 RBAC" },
+    { "id": "SS-INFRA", "name": "基础设施层", "tech": "PostgreSQL 16 + MinIO + Redis 7 + Keycloak 24", "description": "元数据持久化(PG)、全文搜索(tsvector+GIN)、Skill 包存储(MinIO/S3)、缓存与排行榜(Redis)、认证(Keycloak)" }
+  ],
+
+  "rtm_rows": [
+    {
+      "dr_id": "US-101", "or_id": "OR-1.1",
+      "subsystems": ["SS-API", "SS-CLI", "SS-PKG", "SS-INFRA"],
+      "derived_ds_ids": ["DS-PKG-002", "DS-PKG-003", "DS-INFRA-001", "DS-INFRA-003", "DS-INFRA-004", "DS-API-002", "DS-API-003", "DS-API-004", "DS-API-006", "DS-API-007", "DS-INFRA-006"],
+      "verification_method": "test",
+      "notes": "CLI publish 命令 → API 端点 → 包校验 → MinIO 上传 → PG 元数据写入"
+    },
+    {
+      "dr_id": "US-102", "or_id": "OR-1.1",
+      "subsystems": ["SS-API", "SS-CLI", "SS-PKG", "SS-INFRA"],
+      "derived_ds_ids": ["DS-PKG-002", "DS-INFRA-001", "DS-INFRA-004", "DS-API-002", "DS-API-003", "DS-API-005", "DS-API-006", "DS-API-007", "DS-PKG-004", "DS-INFRA-006"],
+      "verification_method": "test",
+      "notes": "semver 校验 + changelog 存储 + 旧版保留"
+    },
+    {
+      "dr_id": "US-103", "or_id": "OR-1.1",
+      "subsystems": ["SS-PKG", "SS-CLI"],
+      "derived_ds_ids": ["DS-PKG-001", "DS-PKG-004"],
+      "verification_method": "inspection",
+      "notes": "skill.json schema 定义 + skillhub init 骨架生成"
+    },
+    {
+      "dr_id": "US-201", "or_id": "OR-2.1",
+      "subsystems": ["SS-API", "SS-CLI", "SS-INFRA"],
+      "derived_ds_ids": ["DS-INFRA-001", "DS-INFRA-002", "DS-INFRA-004", "DS-API-002"],
+      "verification_method": "test",
+      "notes": "PostgreSQL tsvector + GIN 全文搜索 + CLI search 命令"
+    },
+    {
+      "dr_id": "US-202", "or_id": "OR-2.1",
+      "subsystems": ["SS-WEB", "SS-API"],
+      "derived_ds_ids": [],
+      "verification_method": "demonstration",
+      "notes": "React 首页 + 分类筛选 + 卡片网格 + API 分页"
+    },
+    {
+      "dr_id": "US-203", "or_id": "OR-2.1",
+      "subsystems": ["SS-WEB", "SS-CLI", "SS-API"],
+      "derived_ds_ids": [],
+      "verification_method": "demonstration",
+      "notes": "Web 详情页(README渲染+依赖图) + CLI info 命令 + API 详情端点"
+    },
+    {
+      "dr_id": "US-301", "or_id": "OR-2.1",
+      "subsystems": ["SS-CLI", "SS-PKG", "SS-API", "SS-INFRA"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "CLI install → API download → 解包到 .cursor/skills/<name>/ + .installed.json"
+    },
+    {
+      "dr_id": "US-302", "or_id": "OR-3.1",
+      "subsystems": ["SS-CLI", "SS-PKG"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "--agent claude-code → 生成 .claude-plugin/plugin.json + skills/ 结构"
+    },
+    {
+      "dr_id": "US-303", "or_id": "OR-3.1",
+      "subsystems": ["SS-CLI"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "扫描 .cursor/ 和 .claude/ 目录探测项目 Agent 类型"
+    },
+    {
+      "dr_id": "US-304", "or_id": "OR-2.1",
+      "subsystems": ["SS-CLI", "SS-API"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "skillhub update → 版本比对 + changelog 展示 + 确认后覆盖安装"
+    },
+    {
+      "dr_id": "US-305", "or_id": "OR-2.1",
+      "subsystems": ["SS-CLI"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "读取 .installed.json 列出已安装 Skill + 标记可更新"
+    },
+    {
+      "dr_id": "US-306", "or_id": "OR-2.1",
+      "subsystems": ["SS-CLI"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "删除目录 + 清理 .installed.json 记录"
+    },
+    {
+      "dr_id": "US-351", "or_id": "OR-4.1",
+      "subsystems": ["SS-PKG", "SS-API", "SS-DEP", "SS-INFRA"],
+      "derived_ds_ids": ["DS-DEP-001", "DS-DEP-002", "DS-DEP-003", "DS-INFRA-001", "DS-INFRA-004", "DS-API-002"],
+      "verification_method": "test",
+      "notes": "skill.json dependencies/optionalDependencies 校验 + 循环依赖检测 + skill_dependencies 表写入"
+    },
+    {
+      "dr_id": "US-352", "or_id": "OR-4.1",
+      "subsystems": ["SS-CLI", "SS-DEP", "SS-API"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "CLI install → resolve API → DAG 拓扑排序 → 依次安装 → 交互确认"
+    },
+    {
+      "dr_id": "US-353", "or_id": "OR-4.1",
+      "subsystems": ["SS-CLI", "SS-WEB", "SS-DEP", "SS-API"],
+      "derived_ds_ids": [],
+      "verification_method": "demonstration",
+      "notes": "CLI deps 命令(树形/平铺/反向) + Web 可视化依赖图"
+    },
+    {
+      "dr_id": "US-354", "or_id": "OR-4.1",
+      "subsystems": ["SS-CLI", "SS-DEP"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "反向依赖检查 + 警告 + --prune 孤立依赖清理"
+    },
+    {
+      "dr_id": "US-355", "or_id": "OR-4.1",
+      "subsystems": ["SS-DEP", "SS-CLI", "SS-API"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "版本冲突路径分析 + skillhub check 一致性扫描"
+    },
+    {
+      "dr_id": "US-501", "or_id": "OR-3.1",
+      "subsystems": ["SS-API", "SS-INFRA"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "GET /api/v1/marketplace.json → 动态聚合 published Skills → Anthropic schema"
+    },
+    {
+      "dr_id": "US-502", "or_id": "OR-3.1",
+      "subsystems": ["SS-API"],
+      "derived_ds_ids": [],
+      "verification_method": "demonstration",
+      "notes": "/plugin marketplace add + /plugin install 原生集成"
+    },
+    {
+      "dr_id": "US-601", "or_id": "OR-5.1",
+      "subsystems": ["SS-CLI", "SS-AUTH"],
+      "derived_ds_ids": ["DS-AUTH-001", "DS-AUTH-002"],
+      "verification_method": "test",
+      "notes": "Device Authorization Grant → Keycloak → Token 存储到 ~/.skillhub/credentials.json"
+    },
+    {
+      "dr_id": "US-602", "or_id": "OR-5.1",
+      "subsystems": ["SS-WEB", "SS-AUTH"],
+      "derived_ds_ids": ["DS-AUTH-001", "DS-AUTH-002"],
+      "verification_method": "test",
+      "notes": "Keycloak OIDC + PKCE → React 前端登录/登出"
+    },
+    {
+      "dr_id": "US-603", "or_id": "OR-5.1",
+      "subsystems": ["SS-AUTH", "SS-API"],
+      "derived_ds_ids": ["DS-AUTH-003", "DS-INFRA-001", "DS-INFRA-004", "DS-API-002"],
+      "verification_method": "test",
+      "notes": "ADMIN/TEAM_LEAD/DEVELOPER/VIEWER 四级 RBAC → Keycloak realm roles"
+    },
+    {
+      "dr_id": "US-701", "or_id": "OR-6.1",
+      "subsystems": ["SS-API", "SS-INFRA"],
+      "derived_ds_ids": ["DS-INFRA-001", "DS-INFRA-004", "DS-API-002"],
+      "verification_method": "test",
+      "notes": "download_logs 表 + Skill.download_count 递增 + ip_hash 脱敏"
+    },
+    {
+      "dr_id": "US-702", "or_id": "OR-6.1",
+      "subsystems": ["SS-WEB", "SS-CLI", "SS-API", "SS-INFRA"],
+      "derived_ds_ids": [],
+      "verification_method": "demonstration",
+      "notes": "CLI info 显示总量 + Web 趋势图(30天日下载量) + 版本/Agent 分布"
+    },
+    {
+      "dr_id": "US-307", "or_id": "OR-2.1",
+      "subsystems": ["SS-CLI", "SS-API"],
+      "derived_ds_ids": [],
+      "verification_method": "test",
+      "notes": "比对 .installed.json 本地版本和远程 API 最新版本"
+    }
+  ],
+
+  "ir_items": [
+    {
+      "id": "IR-CLI-API",
+      "from_ss": "SS-CLI",
+      "to_ss": "SS-API",
+      "protocol": "HTTPS REST",
+      "description": "CLI 通过 RESTful API 与后端交互：搜索/安装/发布/登录/依赖解析",
+      "data_format": "JSON + multipart/form-data"
+    },
+    {
+      "id": "IR-WEB-API",
+      "from_ss": "SS-WEB",
+      "to_ss": "SS-API",
+      "protocol": "HTTPS REST",
+      "description": "Web 前端通过 RESTful API 获取 Skill 列表/详情/统计数据",
+      "data_format": "JSON"
+    },
+    {
+      "id": "IR-API-STORE-PG",
+      "from_ss": "SS-API",
+      "to_ss": "SS-INFRA",
+      "protocol": "TCP (asyncpg)",
+      "description": "API 通过 SQLAlchemy async session 访问 PostgreSQL 元数据和全文搜索",
+      "data_format": "SQL (ORM)"
+    },
+    {
+      "id": "IR-API-STORE-MINIO",
+      "from_ss": "SS-API",
+      "to_ss": "SS-INFRA",
+      "protocol": "HTTPS S3",
+      "description": "API 通过 MinIO SDK 上传/下载 Skill tar.gz 包",
+      "data_format": "Binary (tar.gz)"
+    },
+    {
+      "id": "IR-API-STORE-REDIS",
+      "from_ss": "SS-API",
+      "to_ss": "SS-INFRA",
+      "protocol": "TCP (aioredis)",
+      "description": "API 通过 Redis 访问缓存、排行榜和速率限制计数器",
+      "data_format": "Redis Protocol"
+    },
+    {
+      "id": "IR-CLI-AUTH",
+      "from_ss": "SS-CLI",
+      "to_ss": "SS-AUTH",
+      "protocol": "HTTPS (OAuth 2.0)",
+      "description": "CLI 通过 Device Authorization Grant 获取 Keycloak token",
+      "data_format": "OAuth 2.0 Device Flow"
+    },
+    {
+      "id": "IR-WEB-AUTH",
+      "from_ss": "SS-WEB",
+      "to_ss": "SS-AUTH",
+      "protocol": "HTTPS (OIDC)",
+      "description": "Web 前端通过 OIDC Authorization Code + PKCE 登录",
+      "data_format": "OIDC + PKCE"
+    },
+    {
+      "id": "IR-API-AUTH",
+      "from_ss": "SS-API",
+      "to_ss": "SS-AUTH",
+      "protocol": "HTTPS (JWKS)",
+      "description": "API 中间件通过 Keycloak JWKS 端点验证 JWT 签名",
+      "data_format": "JWT RS256"
+    },
+    {
+      "id": "IR-API-DEP",
+      "from_ss": "SS-API",
+      "to_ss": "SS-DEP",
+      "protocol": "Python 内部调用",
+      "description": "API 调用依赖解析引擎执行 DAG 拓扑排序、版本匹配、冲突检测",
+      "data_format": "Python 对象"
+    },
+    {
+      "id": "IR-API-PKG",
+      "from_ss": "SS-API",
+      "to_ss": "SS-PKG",
+      "protocol": "Python 内部调用",
+      "description": "API 调用包格式模块校验 skill.json、计算 SHA256",
+      "data_format": "Python 对象"
+    },
+    {
+      "id": "IR-CLI-PKG",
+      "from_ss": "SS-CLI",
+      "to_ss": "SS-PKG",
+      "protocol": "Python 内部调用",
+      "description": "CLI 调用包格式模块打包/解包 tar.gz、Cursor/Claude 格式转换",
+      "data_format": "Python 对象"
+    },
+    {
+      "id": "IR-CLAUDE-API",
+      "from_ss": "外部(Claude Code)",
+      "to_ss": "SS-API",
+      "protocol": "HTTPS",
+      "description": "Claude Code 通过 /plugin marketplace add 订阅 marketplace.json",
+      "data_format": "Anthropic marketplace.json schema"
+    }
+  ],
+
+  "ds_items": [
+    { "id": "DS-PKG-001", "title": "SkillManifest Pydantic Schema", "ss_id": "SS-PKG", "dr_ids": ["US-103"], "batch": "W1", "verification": "UT" },
+    { "id": "DS-PKG-002", "title": "tar.gz 打包与解包工具", "ss_id": "SS-PKG", "dr_ids": ["US-101", "US-102"], "batch": "W1", "verification": "UT" },
+    { "id": "DS-PKG-003", "title": "SHA-256 校验和计算", "ss_id": "SS-PKG", "dr_ids": ["US-101"], "batch": "W1", "verification": "UT" },
+    { "id": "DS-DEP-001", "title": "DAG 拓扑排序与循环检测", "ss_id": "SS-DEP", "dr_ids": ["US-351"], "batch": "W1", "verification": "UT" },
+    { "id": "DS-DEP-002", "title": "Semver 版本约束匹配", "ss_id": "SS-DEP", "dr_ids": ["US-351"], "batch": "W1", "verification": "UT" },
+    { "id": "DS-DEP-003", "title": "依赖解析器编排", "ss_id": "SS-DEP", "dr_ids": ["US-351"], "batch": "W1", "verification": "UT" },
+    { "id": "DS-INFRA-001", "title": "6 核心表 DDL", "ss_id": "SS-INFRA", "dr_ids": ["US-101", "US-102", "US-201", "US-351", "US-701", "US-603"], "batch": "W1", "verification": "migration" },
+    { "id": "DS-INFRA-002", "title": "search_vector tsvector + GIN 索引", "ss_id": "SS-INFRA", "dr_ids": ["US-201"], "batch": "W1", "verification": "migration" },
+    { "id": "DS-INFRA-003", "title": "MinIO bucket 自动创建", "ss_id": "SS-INFRA", "dr_ids": ["US-101", "US-102"], "batch": "W1", "verification": "integration" },
+    { "id": "DS-INFRA-004", "title": "Alembic 迁移基线", "ss_id": "SS-INFRA", "dr_ids": ["US-101", "US-102", "US-201", "US-351", "US-701", "US-603"], "batch": "W1", "verification": "integration" },
+    { "id": "DS-INFRA-005", "title": "Docker Compose 4 服务栈", "ss_id": "SS-INFRA", "dr_ids": [], "batch": "W1", "verification": "integration", "notes": "横切使能，无直接 DR 映射" },
+    { "id": "DS-API-001", "title": "聚合 /health 端点", "ss_id": "SS-API", "dr_ids": [], "batch": "W1", "verification": "UT+IT", "notes": "运维使能，横切" },
+    { "id": "DS-API-002", "title": "SQLAlchemy 2.0 ORM 模型", "ss_id": "SS-API", "dr_ids": ["US-101", "US-102", "US-201", "US-351", "US-701", "US-603"], "batch": "W1", "verification": "UT" },
+    { "id": "DS-API-003", "title": "FastAPI Lifespan Hook", "ss_id": "SS-API", "dr_ids": ["US-101", "US-102"], "batch": "W1", "verification": "IT" },
+    { "id": "DS-AUTH-001", "title": "Keycloak skillhub Realm 配置", "ss_id": "SS-AUTH", "dr_ids": ["US-601", "US-602"], "batch": "W1", "verification": "inspection" },
+    { "id": "DS-AUTH-002", "title": "OIDC 客户端配置 (Web PKCE + CLI Device Grant)", "ss_id": "SS-AUTH", "dr_ids": ["US-601", "US-602"], "batch": "W1", "verification": "inspection" },
+    { "id": "DS-AUTH-003", "title": "4 级 RBAC + VIEWER 默认角色", "ss_id": "SS-AUTH", "dr_ids": ["US-603"], "batch": "W1", "verification": "inspection" },
+    { "id": "DS-CLI-001", "title": "CLI 应用骨架", "ss_id": "SS-CLI", "dr_ids": [], "batch": "W1", "verification": "UT", "notes": "横切使能" },
+    { "id": "DS-WEB-001", "title": "React + Vite 前端骨架", "ss_id": "SS-WEB", "dr_ids": [], "batch": "W1", "verification": "build", "notes": "横切使能" },
+    { "id": "DS-API-004", "title": "Skill CRUD API 端点 + Pydantic DTO", "ss_id": "SS-API", "dr_ids": ["US-101"], "batch": "W2", "verification": "UT+IT" },
+    { "id": "DS-API-005", "title": "版本发布 API 端点 + DTO", "ss_id": "SS-API", "dr_ids": ["US-102"], "batch": "W2", "verification": "UT+IT" },
+    { "id": "DS-API-006", "title": "SkillService 应用服务", "ss_id": "SS-API", "dr_ids": ["US-101", "US-102"], "batch": "W2", "verification": "UT" },
+    { "id": "DS-API-007", "title": "SkillRepository 数据访问层", "ss_id": "SS-API", "dr_ids": ["US-101", "US-102"], "batch": "W2", "verification": "UT" },
+    { "id": "DS-PKG-004", "title": "tar.gz 上传校验管道", "ss_id": "SS-PKG", "dr_ids": ["US-102", "US-103"], "batch": "W2", "verification": "UT" },
+    { "id": "DS-INFRA-006", "title": "MinIO 对象存储适配器", "ss_id": "SS-INFRA", "dr_ids": ["US-101", "US-102"], "batch": "W2", "verification": "IT" }
+  ],
+
+  "architecture_docs": {
+    "system_architecture": "docs/系统架构设计_SkillHub_v1.0.md",
+    "tech_selection": "docs/技术选型报告_SkillHub_v1.0.md",
+    "review": "docs/评审_系统架构设计_SkillHub_20260322_v2.md",
+    "execution_plan": "execution-plans/skillhub-mvp/README.md",
+    "environment_setup": "docs/environment-setup/搭建方案-20260322-skillhub.md",
+    "version": "V2.5",
+    "status": "reviewed-pass",
+    "date": "2026-03-22"
+  },
+
+  "change_log": [
+    {
+      "date": "2026-03-22",
+      "action": "initial",
+      "description": "从 PRD_SkillHub_v1.0.md 提取 OR/DR，建立子系统定义和 RTM 基线",
+      "affected": "6 OR, 24 DR, 7 SS"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "p2-architecture",
+      "description": "完成系统架构设计(DOC-SA)，补充 12 个子系统间接口关系(IR)，关联架构设计文档",
+      "affected": "12 IR, architecture_docs"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "p2-review-fix",
+      "description": "架构评审(DOC-REV) → 修复 3 Must-fix + 5 Should-fix：事务边界、tags搜索、版本锁定、Nginx、错误体系、.installed.json schema、JWKS缓存、依赖版本",
+      "affected": "architecture_docs(V1.0→V1.1), review doc"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "prd-review-fix",
+      "description": "PRD 评审修复：新增 US-307(outdated)、SS-STORE→SS-INFRA 重命名、凭证存储矛盾修复、匿名下载权限明确、ADR占位补充、健康检查/CORS/可观测性/API版本策略补充",
+      "affected": "+1 DR (US-307), SS rename, PRD v1.0 updated"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "sa-prd-sync",
+      "description": "架构设计 PRD 同步更新(V2.0)：SS-STORE→SS-INFRA 重命名、PyJWT 替代 python-jose、VIEWER 获得下载权限、US-307 outdated 纳入 SS-CLI、structlog 可观测性、健康检查增加 Keycloak、ADR-08 依赖解析器选型、凭证 fallback 路径统一",
+      "affected": "architecture_docs(V1.1→V2.0), SS-AUTH tech update"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "sa-review-fix-v2",
+      "description": "架构评审修复(V2.1)：M1 API 版本演进策略补全、S1 CORS 配置细化、S2 Docker Compose volumes 顶层声明、S3 ADR-07 状态→已决定",
+      "affected": "architecture_docs(V2.0→V2.1)"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "p2-tech-selection",
+      "description": "生成技术选型报告(DOC-TS)：11 维度 PRD 需求萃取、3 项核心选型 10 维加权打分矩阵（后端框架/数据库/认证）、一般组件简化对比、Phase 1 精简方案、风险矩阵",
+      "affected": "architecture_docs.tech_selection, architecture_docs.version(V2.1→V2.2)"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "ep-execution-plan",
+      "description": "EP 任务编排：创建 execution-plans/skillhub-mvp/ 完整执行计划，4 Phase × 18 任务包 (SH-01~SH-18)，25 DR 100% 覆盖，含 Task-Board + Feature-Traceability",
+      "affected": "architecture_docs.execution_plan, architecture_docs.version(V2.2→V2.3)"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "p0-environment-setup",
+      "description": "P0 环境准备：Python 3.11.15 + uv 0.10.12 + Docker Compose 4 服务 (PG16:25432, Redis7:26379, MinIO:29000, Keycloak24:28080) + FastAPI 骨架 + React 前端 + CLI 骨架 + Alembic 迁移 + Gate 0 全部通过",
+      "affected": "architecture_docs.environment_setup, architecture_docs.version(V2.3→V2.4)"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "w1-p3-ds-decomposition",
+      "description": "W1 P3 DS 分解：从 SH-01~SH-04 覆盖的 9 条 DR 拆解出 19 条 DS，按 7 个子系统分配（SS-PKG:3, SS-DEP:3, SS-INFRA:5, SS-API:3, SS-AUTH:3, SS-CLI:1, SS-WEB:1），更新 rtm_rows derived_ds_ids",
+      "affected": "ds_items(+19), rtm_rows(9 DR updated), architecture_docs.version(V2.4→V2.5)"
+    },
+    {
+      "date": "2026-03-22",
+      "action": "w2-sh05-p3-ds-decomposition",
+      "description": "W2 SH-05 P3 DS 分解：从 US-101/US-102/US-103 拆解出 6 条新 DS（SS-API:4, SS-PKG:1, SS-INFRA:1），构建 Skill CRUD + 版本发布的 API 层/服务层/仓储层/校验管道/存储适配器",
+      "affected": "ds_items(+6), rtm_rows(3 DR updated), architecture_docs.version(V2.5→V2.6)"
+    }
+  ]
+}

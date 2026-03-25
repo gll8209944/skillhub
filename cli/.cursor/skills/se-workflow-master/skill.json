@@ -1,0 +1,28 @@
+{
+  "name": "se-workflow-master",
+  "version": "1.4.0",
+  "display_name": "SE全流程专家 Workflow Master",
+  "category": "流程与编排",
+  "description": "遵循NASA V模型的软件系统工程全流程专家，自动诊断当前阶段并推进PRD→架构→设计→接口→测试→代码流水线。",
+  "author": "guolinlin",
+  "license": "MIT",
+  "keywords": [
+    "se-workflow",
+    "v-model",
+    "nasa",
+    "system-engineering",
+    "design-pipeline"
+  ],
+  "platforms": [
+    "cursor",
+    "claude-code"
+  ],
+  "entry_point": "SKILL.md",
+  "dependencies": [
+    {
+      "name": "incose-se-traceability",
+      "version": ">=1.0.0",
+      "optional": false
+    }
+  ]
+}

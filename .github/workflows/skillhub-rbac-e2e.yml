@@ -1,0 +1,35 @@
+# SH-25: RBAC 越权 E2E 安全测试 — Nightly / 手动 / Release 标签触发
+name: skillhub-rbac-e2e
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+  push:
+    tags:
+      - "skillhub-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  rbac-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install deps
+        run: uv sync --all-extras
+
+      - name: RBAC E2E + full pytest (verbose audit trail)
+        run: |
+          uv run pytest tests/integration/test_rbac_e2e.py -vv --tb=short --log-cli-level=INFO
+          uv run pytest -q

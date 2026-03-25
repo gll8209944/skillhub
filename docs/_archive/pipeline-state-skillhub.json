@@ -1,0 +1,1460 @@
+{
+  "_meta": {
+    "description": "从 AMR 仓库 .cursor/pipeline-state.json 拆出的 SkillHub 流水线历史快照（仅 skillhub 节点 + 顶层元数据）",
+    "sourceRepo": "AMR-Online-Development-Platform",
+    "sourcePath": ".cursor/pipeline-state.json",
+    "sourceGitRef": "HEAD（提取时工作区已移除 skillhub 键；内容来自最后一次提交中的该文件）",
+    "extractedAt": "2026-03-24"
+  },
+  "version": 2,
+  "lastUpdated": "2026-03-23T23:00:00Z",
+  "lastSyncMethod": "evidence-scan",
+  "skillhub": {
+    "pipeline": {
+      "P1": {
+        "status": "passed",
+        "evidence": [
+          "docs/skillhub/PRD_SkillHub_v1.0.md",
+          "docs/skillhub/PRD_SkillHub_v1.1.md",
+          "docs/skillhub/se/Master_RTM.json",
+          "docs/skillhub/se/DR_Subsystem_Map.md"
+        ]
+      },
+      "P2": {
+        "status": "passed",
+        "evidence": [
+          "docs/skillhub/系统架构设计_SkillHub_v1.1.md",
+          "docs/skillhub/技术选型报告_SkillHub_v1.1.md",
+          "docs/skillhub/评审_系统架构设计_SkillHub_v1.1_20260323.md"
+        ]
+      },
+      "EP": {
+        "status": "passed",
+        "evidence": [
+          "execution-plans/skillhub-mvp/README.md",
+          "execution-plans/skillhub-mvp/Task-Board.md",
+          "execution-plans/skillhub-mvp/Feature-Traceability.md",
+          "execution-plans/skillhub-mvp/phase-5-v1.1-remediation/README.md"
+        ]
+      },
+      "P0": {
+        "status": "passed",
+        "evidence": [
+          "skillhub/infra/docker-compose.yml",
+          "skillhub/pyproject.toml",
+          "skillhub/web/package.json",
+          "skillhub/cli/pyproject.toml",
+          "docs/environment-setup/搭建方案-20260322-skillhub.md"
+        ],
+        "toolchain": {
+          "python": "3.11.15",
+          "uv": "0.10.12",
+          "node": "22.22.1",
+          "pnpm": "10.30.3",
+          "docker": "29.2.1"
+        }
+      }
+    },
+    "sprints": {
+      "W1": {
+        "status": "completed",
+        "completedAt": "2026-03-22",
+        "tasks": {
+          "SH-01": {
+            "status": "completed",
+            "title": "Monorepo 项目骨架",
+            "stages": {
+              "P3": "passed",
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed"
+              },
+              "P6": "passed",
+              "P7": "passed"
+            }
+          },
+          "SH-02": {
+            "status": "completed",
+            "title": "Docker Compose 基础设施",
+            "stages": {
+              "P3": "passed",
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed"
+              },
+              "P6": "passed",
+              "P7": "passed"
+            }
+          },
+          "SH-03": {
+            "status": "completed",
+            "title": "数据模型与 Alembic 迁移",
+            "stages": {
+              "P3": "passed",
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed"
+              },
+              "P6": "passed",
+              "P7": "passed"
+            }
+          },
+          "SH-04": {
+            "status": "completed",
+            "title": "Keycloak Realm 配置 + 健康检查",
+            "stages": {
+              "P3": "passed",
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed"
+              },
+              "P6": "passed",
+              "P7": "passed"
+            }
+          }
+        },
+        "deliverables": {
+          "code": "skillhub/src/skillhub/ (pkg, dep, models, api, core)",
+          "migration": "skillhub/alembic/versions/904dbdb50639_*.py",
+          "tests": "skillhub/tests/unit/ (26 tests, 88% coverage)",
+          "docs": "docs/skillhub/W1/ (DS快照+详细设计+接口规范+测试设计+开发计划+评审报告+联调验证总结)",
+          "rtm": "docs/skillhub/se/Master_RTM.json (19 DS, 9 DR updated)"
+        }
+      },
+      "W2": {
+        "status": "completed",
+        "completedAt": "2026-03-22",
+        "p8_completed": true,
+        "rtm_baseline": "docs/skillhub/se/Master_RTM_W2.json",
+        "compliance": {
+          "score": "8/10 (80%)",
+          "checklist": {
+            "or_dr_trace": true,
+            "dr_ds_trace": "partial",
+            "ds_mod_trace": "partial",
+            "ds_tc_coverage": true,
+            "verification_method": true,
+            "all_gates_passed": true,
+            "waived_remediation": "N/A",
+            "dcr_resolved": "N/A",
+            "icr_generated": false,
+            "ci_all_pass": true,
+            "code_review_approved": true,
+            "changelog_updated": true
+          },
+          "non_compliant_items": [
+            "DOC-ICR 缺失 → W3 起补强",
+            "CHANGELOG 延迟更新 → P8 已补充"
+          ]
+        },
+        "metrics": {
+          "testCount": 152,
+          "testCoverage": "90%",
+          "defectCount": 0,
+          "dsCount": 25,
+          "integrationLevel": "4×L1 + 1×L2"
+        },
+        "tasks": {
+          "SH-05": {
+            "status": "completed",
+            "title": "Skill CRUD + 版本管理 API",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-05/SH-05_DS快照_US-101_US-102_US-103_v1.0.md"
+                ],
+                "ds_items": [
+                  "DS-API-004",
+                  "DS-API-005",
+                  "DS-API-006",
+                  "DS-API-007",
+                  "DS-PKG-004",
+                  "DS-INFRA-006"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-05/SH-05_模块详细设计_Skill_CRUD与版本管理_v1.0.md",
+                  "docs/skillhub/W2/SH-05/SH-05_接口规范_Skill_CRUD与版本管理_v1.0.md",
+                  "docs/skillhub/W2/SH-05/SH-05_测试设计_Skill_CRUD与版本管理_v1.0.md",
+                  "docs/skillhub/W2/SH-05/SH-05_开发计划_Skill_CRUD与版本管理_v1.0.md"
+                ],
+                "review": {
+                  "must_fix": 0,
+                  "should_fix_applied": 3
+                }
+              },
+              "P5": {
+                "status": "passed",
+                "evidence": [
+                  "skillhub/src/skillhub/core/exceptions.py",
+                  "skillhub/src/skillhub/core/storage.py",
+                  "skillhub/src/skillhub/api/deps.py",
+                  "skillhub/src/skillhub/schemas/skill.py",
+                  "skillhub/src/skillhub/schemas/version.py",
+                  "skillhub/src/skillhub/repositories/skill_repo.py",
+                  "skillhub/src/skillhub/pkg/application/upload_validator.py",
+                  "skillhub/src/skillhub/services/skill_service.py",
+                  "skillhub/src/skillhub/api/v1/skills.py",
+                  "skillhub/src/skillhub/api/v1/versions.py"
+                ],
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W2/SH-05/SH-05_实现审计报告_Skill_CRUD与版本管理_v1.0.md",
+                "trm": "docs/skillhub/W2/SH-05/SH-05_联调运行手册_Skill_CRUD与版本管理_v1.0.md"
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L1",
+                "curl_count": 8,
+                "server_pid": 53092,
+                "server_port": 8088,
+                "pytest_summary": "152 passed, 0 failed, 90% coverage (2.59s)",
+                "tests": {
+                  "total": 152,
+                  "ut": 120,
+                  "it": 32,
+                  "passed": 152,
+                  "coverage": "90%"
+                },
+                "curl_results": {
+                  "positive": [
+                    {
+                      "endpoint": "POST /api/v1/skills",
+                      "expected": 201,
+                      "actual": 201,
+                      "pass": true
+                    },
+                    {
+                      "endpoint": "GET /api/v1/skills/demo-skill",
+                      "expected": 200,
+                      "actual": 200,
+                      "pass": true
+                    },
+                    {
+                      "endpoint": "PATCH /api/v1/skills/demo-skill",
+                      "expected": 200,
+                      "actual": 200,
+                      "pass": true
+                    },
+                    {
+                      "endpoint": "POST /api/v1/skills/demo-skill/versions",
+                      "expected": 201,
+                      "actual": 201,
+                      "pass": true
+                    },
+                    {
+                      "endpoint": "GET /api/v1/skills/demo-skill/versions/1.0.0",
+                      "expected": 200,
+                      "actual": 200,
+                      "pass": true
+                    }
+                  ],
+                  "negative": [
+                    {
+                      "endpoint": "POST /api/v1/skills (duplicate)",
+                      "expected": 409,
+                      "actual": 409,
+                      "pass": true
+                    },
+                    {
+                      "endpoint": "POST /versions (duplicate version)",
+                      "expected": 409,
+                      "actual": 409,
+                      "pass": true
+                    },
+                    {
+                      "endpoint": "POST /versions (invalid tar)",
+                      "expected": 400,
+                      "actual": 400,
+                      "pass": true
+                    }
+                  ]
+                },
+                "evidence": [
+                  "docs/skillhub/W2/SH-05/SH-05_联调验证总结_v2.0.md",
+                  "docs/skillhub/W2/SH-05/SH-05_联调运行手册_Skill_CRUD与版本管理_v1.0.md",
+                  "docs/skillhub/W2/SH-05/SH-05_实现审计报告_Skill_CRUD与版本管理_v1.0.md"
+                ],
+                "executed_at": "2026-03-22T16:00:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-05/SH-05_成果物清单_v1.0.md",
+                  "docs/skillhub/W2/SH-05/SH-05_联调验证总结_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-06": {
+            "status": "completed",
+            "title": "MinIO 存储 + 全文搜索",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-06/SH-06_设计文档_MinIO存储与全文搜索_v1.0.md"
+                ]
+              },
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W2/SH-06/SH-06_实现审计报告_MinIO存储与全文搜索_v1.0.md",
+                "trm": "docs/skillhub/W2/SH-06/SH-06_联调运行手册_MinIO存储与全文搜索_v1.0.md"
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L1",
+                "curl_count": 6,
+                "server_pid": 60439,
+                "server_port": 8088,
+                "pytest_summary": "152 passed, 0 failed, 90%",
+                "tests": {
+                  "total": 152,
+                  "passed": 152
+                },
+                "evidence": [
+                  "docs/skillhub/W2/SH-06/SH-06_联调验证总结_v2.0.md"
+                ],
+                "executed_at": "2026-03-22T16:05:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-06/SH-06_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-07": {
+            "status": "completed",
+            "title": "JWT 认证中间件 + RBAC",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-07/SH-07_设计文档_JWT认证与RBAC_v1.0.md"
+                ]
+              },
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W2/SH-07/SH-07_实现审计报告_JWT认证与RBAC_v1.0.md",
+                "trm": "docs/skillhub/W2/SH-07/SH-07_联调运行手册_JWT认证与RBAC_v1.0.md"
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L1",
+                "curl_count": 3,
+                "server_pid": 60439,
+                "server_port": 8088,
+                "pytest_summary": "152 passed, 0 failed, 90%",
+                "tests": {
+                  "total": 152,
+                  "passed": 152
+                },
+                "evidence": [
+                  "docs/skillhub/W2/SH-07/SH-07_联调验证总结_v2.0.md"
+                ],
+                "executed_at": "2026-03-22T16:05:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-07/SH-07_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-08": {
+            "status": "completed",
+            "title": "依赖解析引擎",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-08/SH-08_设计文档_依赖解析引擎_v1.0.md"
+                ]
+              },
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W2/SH-08/SH-08_实现审计报告_依赖解析引擎_v1.0.md",
+                "trm": "docs/skillhub/W2/SH-08/SH-08_联调运行手册_依赖解析引擎_v1.0.md"
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "curl_count": 0,
+                "pytest_summary": "152 passed, 0 failed, 90%",
+                "note": "纯 Python 域模块，无 HTTP 端点；HTTP 集成通过 SH-09 验证",
+                "tests": {
+                  "total": 152,
+                  "passed": 152
+                },
+                "evidence": [
+                  "docs/skillhub/W2/SH-08/SH-08_联调验证总结_v2.0.md"
+                ],
+                "executed_at": "2026-03-22T16:05:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-08/SH-08_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-09": {
+            "status": "completed",
+            "title": "依赖/marketplace API + 下载统计",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-09/SH-09_设计文档_依赖API与Marketplace_v1.0.md"
+                ]
+              },
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W2/SH-09/SH-09_实现审计报告_依赖API与Marketplace_v1.0.md",
+                "trm": "docs/skillhub/W2/SH-09/SH-09_联调运行手册_依赖API与Marketplace_v1.0.md"
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L1",
+                "curl_count": 11,
+                "server_pid": 60439,
+                "server_port": 8088,
+                "pytest_summary": "152 passed, 0 failed, 90%",
+                "tests": {
+                  "total": 152,
+                  "passed": 152
+                },
+                "evidence": [
+                  "docs/skillhub/W2/SH-09/SH-09_联调验证总结_v2.0.md"
+                ],
+                "executed_at": "2026-03-22T16:07:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W2/SH-09/SH-09_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "W3": {
+        "status": "completed",
+        "completedAt": "2026-03-22",
+        "p8_completed": true,
+        "tasks": {
+          "SH-10": {
+            "status": "completed",
+            "title": "CLI 骨架 + login 命令",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-10/SH-10_DS快照_US-601_v1.0.md"
+                ],
+                "ds_items": [
+                  "DS-CLI-002",
+                  "DS-CLI-003",
+                  "DS-CLI-004",
+                  "DS-AUTH-004",
+                  "DS-CLI-005",
+                  "DS-CLI-006",
+                  "DS-CLI-007"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-10/SH-10_模块详细设计_CLI骨架与登录_v1.0.md",
+                  "docs/skillhub/W3/SH-10/SH-10_接口规范_CLI骨架与登录_v1.0.md",
+                  "docs/skillhub/W3/SH-10/SH-10_测试设计_CLI骨架与登录_v1.0.md",
+                  "docs/skillhub/W3/SH-10/SH-10_开发计划_CLI骨架与登录_v1.0.md"
+                ],
+                "review": {
+                  "must_fix": 0,
+                  "test_cases": 34
+                }
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W3/SH-10/SH-10_实现审计报告_CLI骨架与登录_v1.0.md",
+                "trm": "docs/skillhub/W3/SH-10/SH-10_联调运行手册_CLI骨架与登录_v1.0.md",
+                "evidence": [
+                  "skillhub/cli/src/skillhub_cli/"
+                ],
+                "tests": {
+                  "total": 36,
+                  "passed": 36,
+                  "coverage": "97%"
+                }
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "curl_count": 0,
+                "pytest_summary": "36 passed, 0 failed, 97%",
+                "evidence": [
+                  "docs/skillhub/W3/SH-10/SH-10_联调验证总结_v1.0.md"
+                ],
+                "executed_at": "2026-03-22T22:00:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-10/SH-10_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-11": {
+            "status": "completed",
+            "title": "publish + init 命令",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-11/SH-11_DS快照_US-101_US-102_US-103_v1.0.md"
+                ],
+                "ds_items": [
+                  "DS-CLI-008",
+                  "DS-CLI-009",
+                  "DS-CLI-010",
+                  "DS-CLI-011",
+                  "DS-CLI-012"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-11/SH-11_模块详细设计_publish与init_v1.0.md",
+                  "docs/skillhub/W3/SH-11/SH-11_接口规范_publish与init_v1.0.md",
+                  "docs/skillhub/W3/SH-11/SH-11_测试设计_publish与init_v1.0.md",
+                  "docs/skillhub/W3/SH-11/SH-11_开发计划_publish与init_v1.0.md"
+                ],
+                "review": {
+                  "must_fix": 0,
+                  "test_cases": 26
+                }
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W3/SH-11/SH-11_实现审计报告_publish与init_v1.0.md",
+                "trm": "docs/skillhub/W3/SH-11/SH-11_联调运行手册_publish与init_v1.0.md",
+                "evidence": [
+                  "skillhub/cli/src/skillhub_cli/"
+                ],
+                "tests": {
+                  "total": 62,
+                  "passed": 62,
+                  "coverage": "95%"
+                }
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "curl_count": 0,
+                "pytest_summary": "62 passed, 0 failed, 95%",
+                "evidence": [
+                  "docs/skillhub/W3/SH-11/SH-11_联调验证总结_v1.0.md"
+                ],
+                "executed_at": "2026-03-22T23:30:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-11/SH-11_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-12": {
+            "status": "completed",
+            "title": "install 命令（级联依赖 + 双格式）",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-12/SH-12_DS快照_US-301_US-302_US-303_US-352_v1.0.md"
+                ],
+                "ds_items": [
+                  "DS-CLI-013",
+                  "DS-CLI-014",
+                  "DS-CLI-015",
+                  "DS-CLI-016",
+                  "DS-CLI-017"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-12/SH-12_模块详细设计_install命令_v1.0.md",
+                  "docs/skillhub/W3/SH-12/SH-12_接口规范_install命令_v1.0.md",
+                  "docs/skillhub/W3/SH-12/SH-12_测试设计_install命令_v1.0.md",
+                  "docs/skillhub/W3/SH-12/SH-12_开发计划_install命令_v1.0.md"
+                ],
+                "review": {
+                  "must_fix": 0,
+                  "test_cases": 26
+                }
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W3/SH-12/SH-12_实现审计报告_install命令_v1.0.md",
+                "trm": "docs/skillhub/W3/SH-12/SH-12_联调运行手册_install命令_v1.0.md",
+                "evidence": [
+                  "skillhub/cli/src/skillhub_cli/"
+                ],
+                "tests": {
+                  "total": 88,
+                  "passed": 88,
+                  "coverage": "95%"
+                }
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "curl_count": 0,
+                "pytest_summary": "88 passed, 0 failed, 95%",
+                "evidence": [
+                  "docs/skillhub/W3/SH-12/SH-12_联调验证总结_v1.0.md"
+                ],
+                "executed_at": "2026-03-22T23:50:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-12/SH-12_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-13": {
+            "status": "completed",
+            "title": "search + info + list + deps 命令",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-13/SH-13_DS快照_US-201_US-203_US-305_US-353_v1.0.md"
+                ],
+                "ds_items": [
+                  "DS-CLI-018",
+                  "DS-CLI-019",
+                  "DS-CLI-020",
+                  "DS-CLI-021"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-13/SH-13_模块详细设计_只读命令_v1.0.md",
+                  "docs/skillhub/W3/SH-13/SH-13_接口规范_只读命令_v1.0.md",
+                  "docs/skillhub/W3/SH-13/SH-13_测试设计_只读命令_v1.0.md",
+                  "docs/skillhub/W3/SH-13/SH-13_开发计划_只读命令_v1.0.md"
+                ],
+                "review": {
+                  "must_fix": 0,
+                  "test_cases": 22
+                }
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W3/SH-13/SH-13_实现审计报告_只读命令_v1.0.md",
+                "trm": "docs/skillhub/W3/SH-13/SH-13_联调运行手册_只读命令_v1.0.md",
+                "evidence": [
+                  "skillhub/cli/src/skillhub_cli/"
+                ],
+                "tests": {
+                  "total": 111,
+                  "passed": 111,
+                  "coverage": "93%"
+                }
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "curl_count": 0,
+                "pytest_summary": "111 passed, 0 failed, 93%",
+                "evidence": [
+                  "docs/skillhub/W3/SH-13/SH-13_联调验证总结_v1.0.md"
+                ],
+                "executed_at": "2026-03-22T23:55:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-13/SH-13_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-14": {
+            "status": "completed",
+            "title": "update + uninstall + outdated + check 命令",
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-14/SH-14_DS快照_US-304_US-306_US-307_US-354_US-355_v1.0.md"
+                ],
+                "ds_items": [
+                  "DS-CLI-022",
+                  "DS-CLI-023",
+                  "DS-CLI-024",
+                  "DS-CLI-025"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-14/SH-14_模块详细设计_生命周期命令_v1.0.md",
+                  "docs/skillhub/W3/SH-14/SH-14_接口规范_生命周期命令_v1.0.md",
+                  "docs/skillhub/W3/SH-14/SH-14_测试设计_生命周期命令_v1.0.md",
+                  "docs/skillhub/W3/SH-14/SH-14_开发计划_生命周期命令_v1.0.md"
+                ],
+                "review": {
+                  "must_fix": 0,
+                  "test_cases": 24
+                }
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W3/SH-14/SH-14_实现审计报告_生命周期命令_v1.0.md",
+                "trm": "docs/skillhub/W3/SH-14/SH-14_联调运行手册_生命周期命令_v1.0.md",
+                "evidence": [
+                  "skillhub/cli/src/skillhub_cli/"
+                ],
+                "tests": {
+                  "total": 136,
+                  "passed": 136,
+                  "coverage": "92%"
+                }
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "curl_count": 0,
+                "pytest_summary": "136 passed, 0 failed, 92%",
+                "evidence": [
+                  "docs/skillhub/W3/SH-14/SH-14_联调验证总结_v1.0.md"
+                ],
+                "executed_at": "2026-03-22T23:59:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W3/SH-14/SH-14_成果物清单_v1.0.md"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "W4": {
+        "status": "completed",
+        "completedAt": "2026-03-22",
+        "p8_completed": true,
+        "rtm_baseline": "docs/skillhub/se/Master_RTM_W4.json",
+        "compliance": {
+          "score": "10/12 (83%)",
+          "checklist": {
+            "or_dr_trace": true,
+            "dr_ds_trace": true,
+            "ds_mod_trace": "partial",
+            "ds_tc_coverage": true,
+            "verification_method": true,
+            "all_gates_passed": true,
+            "waived_remediation": "N/A",
+            "dcr_resolved": "N/A",
+            "icr_generated": false,
+            "ci_all_pass": true,
+            "code_review_approved": true,
+            "changelog_updated": true
+          },
+          "non_compliant_items": [
+            "DS→MOD 追溯部分缺失 (-0.5)",
+            "DOC-ICR 实现一致性报告缺失 (-1)"
+          ]
+        },
+        "metrics": {
+          "testCount_backend": 152,
+          "testCount_cli": 136,
+          "testCount_frontend_build": "tsc+pnpm build pass",
+          "testCoverage_backend": "90%",
+          "testCoverage_cli": "92%",
+          "defectCount": 1,
+          "dsCount": 11,
+          "apiResponseTime_max": "39ms",
+          "drCoverage": "25/25 (100%)"
+        },
+        "tasks": {
+          "SH-15": {
+            "status": "completed",
+            "title": "Marketplace 首页 + OIDC 登录",
+            "stages": {
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W4/SH-15/SH-15_实现审计报告_Marketplace首页与OIDC登录_v1.0.md",
+                "trm": "docs/skillhub/W4/SH-15/SH-15_联调运行手册_Marketplace首页与OIDC登录_v1.0.md",
+                "evidence": [
+                  "skillhub/web/src/api/types.ts",
+                  "skillhub/web/src/api/client.ts",
+                  "skillhub/web/src/hooks/useSkills.ts",
+                  "skillhub/web/src/hooks/useSearch.ts",
+                  "skillhub/web/src/auth/oidc-config.ts",
+                  "skillhub/web/src/main.tsx",
+                  "skillhub/web/src/pages/Marketplace.tsx",
+                  "skillhub/web/src/components/Layout.tsx"
+                ]
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L1",
+                "http_request_count": 7,
+                "server_pid": 42704,
+                "server_port": 8100,
+                "test_summary": "152 passed, 0 failed, 90% coverage",
+                "evidence": [
+                  "docs/skillhub/W4/SH-15/SH-15_联调验证总结_v1.0.md"
+                ],
+                "executed_at": "2026-03-22T17:30:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W4/SH-15/SH-15_成果物清单_v1.0.md",
+                  "docs/skillhub/W4/SH-15/SH-15_联调验证总结_v1.0.md",
+                  "docs/skillhub/W4/SH-15/SH-15_实现审计报告_Marketplace首页与OIDC登录_v1.0.md",
+                  "docs/skillhub/W4/SH-15/SH-15_联调运行手册_Marketplace首页与OIDC登录_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-16": {
+            "status": "completed",
+            "title": "Skill 详情页 + 依赖关系图",
+            "stages": {
+              "P3": "passed",
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed"
+              },
+              "P6": "passed",
+              "P7": "passed"
+            },
+            "dr_coverage": [
+              "US-203",
+              "US-353"
+            ],
+            "ac_results": "9/9 passed",
+            "ds_items": [
+              "DS-WEB-DETAIL-001",
+              "DS-WEB-DETAIL-002",
+              "DS-WEB-DETAIL-003",
+              "DS-WEB-DETAIL-004",
+              "DS-WEB-DETAIL-005"
+            ],
+            "docs": [
+              "docs/skillhub/W4/SH-16/SH-16_DS快照_US-203_US-353_v1.0.md",
+              "docs/skillhub/W4/SH-16/SH-16_模块详细设计_Skill详情页与依赖图_v1.0.md",
+              "docs/skillhub/W4/SH-16/SH-16_接口规范_Skill详情页与依赖图_v1.0.md",
+              "docs/skillhub/W4/SH-16/SH-16_测试设计_Skill详情页与依赖图_v1.0.md",
+              "docs/skillhub/W4/SH-16/SH-16_开发计划_Skill详情页与依赖图_v1.0.md",
+              "docs/skillhub/W4/SH-16/SH-16_实现审计报告_Skill详情页与依赖图_v1.0.md",
+              "docs/skillhub/W4/SH-16/SH-16_联调验证总结_v1.0.md"
+            ]
+          },
+          "SH-17": {
+            "status": "completed",
+            "title": "统计面板 + Claude Code 原生集成",
+            "stages": {
+              "P3": "passed",
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed"
+              },
+              "P6": "passed",
+              "P7": "passed"
+            },
+            "dr_coverage": [
+              "US-502",
+              "US-702"
+            ],
+            "ac_results": "8/8 passed",
+            "ds_items": [
+              "DS-WEB-STATS-001",
+              "DS-WEB-STATS-002",
+              "DS-WEB-MPJSON-001",
+              "DS-WEB-CLAUDE-001",
+              "DS-WEB-HTTP-001",
+              "DS-WEB-STATS-003"
+            ],
+            "docs": [
+              "docs/skillhub/W4/SH-17/SH-17_DS快照_US-502_US-702_v1.0.md",
+              "docs/skillhub/W4/SH-17/SH-17_模块详细设计_统计面板与Claude_Code集成_v1.0.md",
+              "docs/skillhub/W4/SH-17/SH-17_接口规范_统计面板与Claude_Code集成_v1.0.md",
+              "docs/skillhub/W4/SH-17/SH-17_测试设计_统计面板与Claude_Code集成_v1.0.md",
+              "docs/skillhub/W4/SH-17/SH-17_开发计划_统计面板与Claude_Code集成_v1.0.md",
+              "docs/skillhub/W4/SH-17/SH-17_实现审计报告_统计面板与Claude_Code集成_v1.0.md",
+              "docs/skillhub/W4/SH-17/SH-17_联调验证总结_v1.0.md",
+              "docs/skillhub/W4/SH-17/SH-17_成果物清单_v1.0.md"
+            ]
+          },
+          "SH-18": {
+            "status": "completed",
+            "title": "端到端验证 + 项目文档",
+            "stages": {
+              "P3": "passed",
+              "P4": "passed",
+              "P5": {
+                "status": "passed",
+                "audit": "passed"
+              },
+              "P6": "passed",
+              "P7": "passed"
+            },
+            "dr_coverage": "ALL 25 DR",
+            "ac_results": "11/11 passed",
+            "docs": [
+              "docs/skillhub/W4/SH-18/SH-18_DS快照_全量DR验证_v1.0.md",
+              "docs/skillhub/W4/SH-18/SH-18_模块详细设计_E2E验证与项目文档_v1.0.md",
+              "docs/skillhub/W4/SH-18/SH-18_测试设计_E2E验证_v1.0.md",
+              "docs/skillhub/W4/SH-18/SH-18_开发计划_E2E验证与项目文档_v1.0.md",
+              "docs/skillhub/W4/SH-18/SH-18_联调验证总结_v1.0.md",
+              "docs/skillhub/W4/SH-18/SH-18_成果物清单_v1.0.md"
+            ]
+          }
+        }
+      }
+    },
+    "sprints_v1_1": {
+      "W5": {
+        "status": "completed",
+        "p8_completed": true,
+        "p8_completed_at": "2026-03-23T22:30:00+08:00",
+        "rtm_baseline": "docs/skillhub/se/Master_RTM_W5.json",
+        "sprint_p8_evidence": [
+          "docs/skillhub/W5/W5_经验教训与改进建议_v1.0.md",
+          "docs/skillhub/W5/W5_整改任务清单_v1.0.md"
+        ],
+        "compliance": {
+          "score": "11.5/12",
+          "checklist_ref": "docs/skillhub/W5/W5_经验教训与改进建议_v1.0.md §5"
+        },
+        "metrics": {
+          "pytest_summary": "181 passed, 3 skipped",
+          "coverage_total_percent": 89,
+          "verified_at": "2026-03-23"
+        },
+        "tasks": {
+          "SH-19": {
+            "status": "completed",
+            "title": "下载趋势 API + 统计页真实数据接入",
+            "milestone": "M1",
+            "priority": "P1",
+            "subsystems": [
+              "SS-API",
+              "SS-WEB",
+              "SS-INFRA"
+            ],
+            "dependencies": [
+              "SH-09"
+            ],
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-19/SH-19_DS快照_US-702A_v1.0.md"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-19/SH-19_模块详细设计_下载趋势与统计接入_v1.0.md",
+                  "docs/skillhub/W5/SH-19/SH-19_接口规范_下载趋势_v1.0.md",
+                  "docs/skillhub/W5/SH-19/SH-19_测试设计_下载趋势_v1.0.md",
+                  "docs/skillhub/W5/SH-19/SH-19_开发计划_下载趋势_v1.0.md"
+                ]
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W5/SH-19/SH-19_实现审计报告_下载趋势_v1.0.md",
+                "evidence": [
+                  "skillhub/src/skillhub/api/v1/stats.py",
+                  "skillhub/src/skillhub/services/stats_service.py",
+                  "skillhub/web/src/pages/StatsPanel.tsx"
+                ]
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L1",
+                "http_request_count": 4,
+                "server_pid": 20694,
+                "server_port": 8899,
+                "test_summary": "157 passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-19/SH-19_联调验证总结_v1.0.md"
+                ]
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "skillhub/CHANGELOG.md",
+                  "execution-plans/skillhub-mvp/phase-5-v1.1-remediation/SH-19.md",
+                  "docs/skillhub/W5/W5_实现与文档一致性检查报告_v1.0.md"
+                ]
+              },
+              "P8": {
+                "status": "passed",
+                "note": "任务级改进见 SH-19_联调验证总结_v1.0.md §P8；Sprint 级见 W5_经验教训与改进建议_v1.0.md"
+              }
+            }
+          },
+          "SH-20": {
+            "status": "completed",
+            "title": "owner=me 查询 + 个人仪表盘",
+            "milestone": "M1",
+            "priority": "P1",
+            "subsystems": [
+              "SS-API",
+              "SS-WEB",
+              "SS-AUTH"
+            ],
+            "dependencies": [
+              "SH-07",
+              "SH-15"
+            ],
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-20/SH-20_DS快照_US-702B_v1.0.md"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-20/SH-20_模块详细设计_owner_me与个人仪表盘_v1.0.md",
+                  "docs/skillhub/W5/SH-20/SH-20_接口规范_owner_me_v1.0.md",
+                  "docs/skillhub/W5/SH-20/SH-20_测试设计_owner_me_v1.0.md",
+                  "docs/skillhub/W5/SH-20/SH-20_开发计划_owner_me_v1.0.md"
+                ]
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W5/SH-20/SH-20_实现审计报告_owner_me_v1.0.md",
+                "evidence": [
+                  "skillhub/src/skillhub/repositories/user_repo.py",
+                  "skillhub/src/skillhub/api/v1/skills.py",
+                  "skillhub/web/src/pages/MySkills.tsx"
+                ]
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L1",
+                "http_request_count": 4,
+                "server_pid": 92525,
+                "server_port": 8899,
+                "test_summary": "163 passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-20/SH-20_联调验证总结_v1.0.md"
+                ]
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "skillhub/CHANGELOG.md",
+                  "execution-plans/skillhub-mvp/phase-5-v1.1-remediation/SH-20.md",
+                  "docs/skillhub/W5/W5_实现与文档一致性检查报告_v1.0.md"
+                ]
+              },
+              "P8": {
+                "status": "passed",
+                "note": "任务级改进见 SH-20_联调验证总结 §P8"
+              }
+            }
+          },
+          "SH-21": {
+            "status": "completed",
+            "title": "download_logs 内部受控 HTTP API",
+            "milestone": "M4",
+            "priority": "P2",
+            "subsystems": [
+              "SS-API",
+              "SS-INFRA",
+              "SS-AUTH"
+            ],
+            "dependencies": [
+              "SH-09"
+            ],
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-21/SH-21_DS快照_US-701A_v1.0.md"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-21/SH-21_模块详细设计_download_logs_HTTP_v1.0.md",
+                  "docs/skillhub/W5/SH-21/SH-21_接口规范_download_logs_v1.0.md",
+                  "docs/skillhub/W5/SH-21/SH-21_测试设计_download_logs_v1.0.md",
+                  "docs/skillhub/W5/SH-21/SH-21_开发计划_download_logs_v1.0.md"
+                ]
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W5/SH-21/SH-21_实现审计报告_download_logs_v1.0.md",
+                "evidence": [
+                  "skillhub/src/skillhub/api/v1/stats.py",
+                  "skillhub/src/skillhub/services/stats_service.py",
+                  "skillhub/src/skillhub/schemas/stats.py",
+                  "skillhub/tests/integration/test_rbac_e2e.py"
+                ]
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "http_request_count": 6,
+                "server_pid": null,
+                "test_summary": "181 passed, 3 skipped (skillhub pytest); rbac_e2e 14 passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-21/SH-21_联调验证总结_v1.0.md"
+                ]
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "skillhub/CHANGELOG.md",
+                  "execution-plans/skillhub-mvp/phase-5-v1.1-remediation/SH-21.md",
+                  "docs/skillhub/W5/W5_实现与文档一致性检查报告_v1.0.md"
+                ]
+              },
+              "P8": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-21/SH-21_经验教训与改进建议_v1.0.md",
+                  "docs/skillhub/W5/SH-21/SH-21_整改任务清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-22": {
+            "status": "completed",
+            "title": "前端 Code Splitting 与性能优化",
+            "milestone": "M3",
+            "priority": "P2",
+            "subsystems": [
+              "SS-WEB"
+            ],
+            "dependencies": [
+              "SH-15",
+              "SH-17"
+            ],
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-22/SH-22_DS快照_NFR-PERF-001_v1.0.md"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-22/SH-22_模块详细设计_CodeSplitting_v1.0.md",
+                  "docs/skillhub/W5/SH-22/SH-22_接口规范_构建与资源_v1.0.md",
+                  "docs/skillhub/W5/SH-22/SH-22_测试设计_CodeSplitting_v1.0.md",
+                  "docs/skillhub/W5/SH-22/SH-22_开发计划_CodeSplitting_v1.0.md"
+                ]
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W5/SH-22/SH-22_实现审计报告_CodeSplitting_v1.0.md",
+                "evidence": [
+                  "skillhub/web/src/App.tsx",
+                  "skillhub/web/src/pages/Marketplace.tsx",
+                  "skillhub/web/src/pages/MarketplaceMotionGrid.tsx",
+                  "skillhub/web/src/components/PageSkeleton.tsx",
+                  "skillhub/web/src/components/RouteErrorBoundary.tsx",
+                  "skillhub/web/vite.config.ts"
+                ]
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L1",
+                "http_request_count": 1,
+                "server_pid": null,
+                "server_port": 4173,
+                "test_summary": "178 passed (skillhub pytest); pnpm build OK",
+                "evidence": [
+                  "docs/skillhub/W5/SH-22/SH-22_联调验证总结_v1.0.md"
+                ]
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "skillhub/CHANGELOG.md",
+                  "execution-plans/skillhub-mvp/phase-5-v1.1-remediation/SH-22.md",
+                  "docs/skillhub/W5/W5_实现与文档一致性检查报告_v1.0.md"
+                ]
+              },
+              "P8": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-22/SH-22_经验教训与改进建议_v1.0.md",
+                  "docs/skillhub/W5/SH-22/SH-22_整改任务清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-23": {
+            "status": "completed",
+            "title": "DOC-ICR 强制化与 Gate 7 校验",
+            "milestone": "M2",
+            "priority": "P1",
+            "subsystems": [
+              "SS-QA"
+            ],
+            "dependencies": [],
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-23/SH-23_DS快照_NFR-ICR-001_v1.0.md"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-23/SH-23_模块详细设计_DOC-ICR与Gate7_v1.0.md",
+                  "docs/skillhub/W5/SH-23/SH-23_接口规范_流程元数据_v1.0.md",
+                  "docs/skillhub/W5/SH-23/SH-23_测试设计_DOC-ICR校验_v1.0.md",
+                  "docs/skillhub/W5/SH-23/SH-23_开发计划_DOC-ICR与Gate7_v1.0.md"
+                ]
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W5/SH-23/SH-23_实现审计报告_DOC-ICR与Gate7_v1.0.md",
+                "evidence": [
+                  "tools/check_doc_icr.py",
+                  ".cursor/skills/pipeline-orchestrator/SKILL.md",
+                  "docs/templates/DOC-ICR_模板_v1.0.md",
+                  "skillhub/tests/unit/test_doc_icr_gate.py",
+                  "skillhub/src/skillhub/api/v1/stats.py"
+                ]
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L3",
+                "http_request_count": 0,
+                "test_summary": "178 passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-23/SH-23_联调验证总结_v1.0.md"
+                ]
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "skillhub/CHANGELOG.md",
+                  "execution-plans/skillhub-mvp/phase-5-v1.1-remediation/SH-23.md",
+                  "docs/skillhub/W5/W5_实现与文档一致性检查报告_v1.0.md"
+                ]
+              },
+              "P8": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-23/SH-23_经验教训与改进建议_v1.0.md",
+                  "docs/skillhub/W5/SH-23/SH-23_整改任务清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-24": {
+            "status": "completed",
+            "title": "CLI E2E 自动化测试管道",
+            "milestone": "M3",
+            "priority": "P2",
+            "subsystems": [
+              "SS-QA",
+              "SS-CLI",
+              "SS-INFRA",
+              "SS-API"
+            ],
+            "dependencies": [
+              "SH-10",
+              "SH-11",
+              "SH-12",
+              "SH-13",
+              "SH-14"
+            ],
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-24/SH-24_DS快照_NFR-TEST-001_v1.0.md"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-24/SH-24_模块详细设计_CLI_E2E管道_v1.0.md",
+                  "docs/skillhub/W5/SH-24/SH-24_接口规范_CI与本地入口_v1.0.md",
+                  "docs/skillhub/W5/SH-24/SH-24_测试设计_CLI_E2E_v1.0.md",
+                  "docs/skillhub/W5/SH-24/SH-24_开发计划_CLI_E2E管道_v1.0.md"
+                ]
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W5/SH-24/SH-24_实现审计报告_CLI_E2E_v1.0.md",
+                "trm": "docs/skillhub/W5/SH-24/SH-24_联调运行手册_CLI_E2E_v1.0.md",
+                "evidence": [
+                  ".github/workflows/cli-e2e.yml",
+                  "skillhub/scripts/e2e/run.sh",
+                  "skillhub/Makefile",
+                  "skillhub/tests/e2e/test_cli_real_stack.py",
+                  "skillhub/pyproject.toml"
+                ]
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "http_request_count": 0,
+                "test_summary": "178 passed, 3 skipped（本会话 uv run pytest -q 复验）",
+                "note": "开发机会话内 arm64 Keycloak 容器 OOM，未跑通 run.sh 全链路；L1 以合并后 cli-e2e workflow 为准",
+                "evidence": [
+                  "docs/skillhub/W5/SH-24/SH-24_联调验证总结_v1.0.md"
+                ],
+                "executed_at": "2026-03-23T21:10:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "skillhub/CHANGELOG.md",
+                  "execution-plans/skillhub-mvp/phase-5-v1.1-remediation/SH-24.md",
+                  "docs/skillhub/W5/W5_实现与文档一致性检查报告_v1.0.md",
+                  "docs/skillhub/W5/SH-24/SH-24_实现一致性检查报告_v1.0.md"
+                ]
+              },
+              "P8": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-24/SH-24_经验教训与改进建议_v1.0.md",
+                  "docs/skillhub/W5/SH-24/SH-24_整改任务清单_v1.0.md"
+                ]
+              }
+            }
+          },
+          "SH-25": {
+            "status": "completed",
+            "title": "RBAC 越权 E2E 安全测试",
+            "milestone": "M2",
+            "priority": "P2",
+            "subsystems": [
+              "SS-QA",
+              "SS-AUTH",
+              "SS-API"
+            ],
+            "dependencies": [
+              "SH-07"
+            ],
+            "stages": {
+              "P3": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-25/SH-25_DS快照_NFR-SEC-001_v1.0.md"
+                ]
+              },
+              "P4": {
+                "status": "passed",
+                "evidence": [
+                  "docs/skillhub/W5/SH-25/SH-25_模块详细设计_RBAC越权E2E_v1.0.md",
+                  "docs/skillhub/W5/SH-25/SH-25_接口规范_RBAC_E2E_v1.0.md",
+                  "docs/skillhub/W5/SH-25/SH-25_测试设计_RBAC越权E2E_v1.0.md",
+                  "docs/skillhub/W5/SH-25/SH-25_开发计划_RBAC越权E2E_v1.0.md"
+                ]
+              },
+              "P5": {
+                "status": "passed",
+                "audit": "passed",
+                "audit_report": "docs/skillhub/W5/SH-25/SH-25_实现审计报告_RBAC越权E2E_v1.0.md",
+                "trm": "docs/skillhub/W5/SH-25/SH-25_联调运行手册_RBAC越权E2E_v1.0.md",
+                "evidence": [
+                  "skillhub/src/skillhub/api/v1/stats.py",
+                  "skillhub/src/skillhub/schemas/stats.py",
+                  "skillhub/tests/integration/test_rbac_e2e.py",
+                  ".github/workflows/skillhub-rbac-e2e.yml"
+                ]
+              },
+              "P6": {
+                "status": "passed",
+                "integration_level": "L2",
+                "http_request_count": 14,
+                "test_summary": "14 passed (rbac_e2e, incl. SH-21 TC-21) + 181 passed, 3 skipped (full skillhub pytest)",
+                "evidence": [
+                  "docs/skillhub/W5/SH-25/SH-25_联调验证总结_v1.0.md"
+                ],
+                "executed_at": "2026-03-23T19:20:00+08:00"
+              },
+              "P7": {
+                "status": "passed",
+                "evidence": [
+                  "skillhub/CHANGELOG.md",
+                  "execution-plans/skillhub-mvp/phase-5-v1.1-remediation/SH-25.md",
+                  "docs/skillhub/W5/W5_实现与文档一致性检查报告_v1.0.md"
+                ]
+              },
+              "P8": {
+                "status": "passed",
+                "note": "任务级改进见 SH-25_联调验证总结_v1.0.md §P8"
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "totalTasks": 25,
+      "completed": 24,
+      "inProgress": 0,
+      "notStarted": 2,
+      "nextAction": {
+        "type": "skillhub-next-phase",
+        "description": "W5 已收口（Sprint LLR/RCT + Master_RTM_W5.json）；下一工作按 PRD/EP 后续 Phase 启动。"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "code-reviewer",
+  "version": "1.4.0",
+  "display_name": "代码审查执行器",
+  "category": "质量门禁",
+  "description": "标准化代码审查流水线，支持本地变更和远程PR，7维度分析（正确性/可维护性/安全性等）并输出结构化反馈。",
+  "author": "guolinlin",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "pr-review",
+    "7-pillars",
+    "approve",
+    "request-changes"
+  ],
+  "platforms": [
+    "cursor",
+    "claude-code"
+  ],
+  "entry_point": "SKILL.md"
+}
